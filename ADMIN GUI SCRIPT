@@ -1,0 +1,298 @@
+--==================================================
+-- SERVICES
+--==================================================
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local RS = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local plr = Players.LocalPlayer
+
+--==================================================
+-- ⏳ LOADING SCREEN
+--==================================================
+local loadGui = Instance.new("ScreenGui", plr.PlayerGui)
+loadGui.ResetOnSpawn = false
+
+local lf = Instance.new("Frame", loadGui)
+lf.Size = UDim2.new(0,360,0,140)
+lf.Position = UDim2.new(0.5,-180,0.5,-70)
+lf.BackgroundColor3 = Color3.fromRGB(16,16,16)
+lf.Active, lf.Draggable = true, true
+Instance.new("UICorner", lf).CornerRadius = UDim.new(0,14)
+
+local title = Instance.new("TextLabel", lf)
+title.Size = UDim2.new(1,0,0,40)
+title.Text = "Initializing Admin"
+title.TextColor3 = Color3.fromRGB(0,255,150)
+title.TextSize = 20
+title.BackgroundTransparency = 1
+
+local bg = Instance.new("Frame", lf)
+bg.Size = UDim2.new(0.9,0,0,20)
+bg.Position = UDim2.new(0.05,0,0,60)
+bg.BackgroundColor3 = Color3.fromRGB(30,30,30)
+Instance.new("UICorner", bg).CornerRadius = UDim.new(0,10)
+
+local bar = Instance.new("Frame", bg)
+bar.Size = UDim2.new(0,0,1,0)
+bar.BackgroundColor3 = Color3.fromRGB(0,255,150)
+Instance.new("UICorner", bar).CornerRadius = UDim.new(0,10)
+
+local pct = Instance.new("TextLabel", lf)
+pct.Size = UDim2.new(1,0,0,30)
+pct.Position = UDim2.new(0,0,0,95)
+pct.BackgroundTransparency = 1
+pct.TextColor3 = Color3.fromRGB(200,200,200)
+
+local p = 0
+while p < 100 do
+    p += math.random(1,3)
+    if p > 72 and p < 78 then
+        pct.Text = "73%"
+        task.wait(math.random(2,4))
+        p = 78
+    end
+    bar.Size = UDim2.new(p/100,0,1,0)
+    pct.Text = p.."%"
+    task.wait(math.random(2,5)/100)
+end
+task.wait(0.4)
+loadGui:Destroy()
+
+--==================================================
+-- 🔐 KEY SYSTEM
+--==================================================
+local KEY_LINK = "https://linkvertise.com/2560389/dZRjCw1nLG7Q?o=sharing"
+local VALID_KEY = "FREE_37101836472992cb"
+local setclipboard = setclipboard or toclipboard or function() end
+
+local keyGui = Instance.new("ScreenGui", plr.PlayerGui)
+keyGui.ResetOnSpawn = false
+
+local kf = Instance.new("Frame", keyGui)
+kf.Size = UDim2.new(0,330,0,200)
+kf.Position = UDim2.new(0.5,-165,0.5,-100)
+kf.BackgroundColor3 = Color3.fromRGB(18,18,18)
+kf.Active, kf.Draggable = true, true
+Instance.new("UICorner", kf).CornerRadius = UDim.new(0,12)
+
+local kt = Instance.new("TextLabel", kf)
+kt.Size = UDim2.new(1,0,0,40)
+kt.Text = "🔐 ENTER KEY"
+kt.TextColor3 = Color3.fromRGB(0,255,150)
+kt.TextSize = 20
+kt.BackgroundTransparency = 1
+
+local kb = Instance.new("TextBox", kf)
+kb.Size = UDim2.new(0.9,0,0,36)
+kb.Position = UDim2.new(0.05,0,0,55)
+kb.PlaceholderText = "Paste key here"
+kb.BackgroundColor3 = Color3.fromRGB(30,30,30)
+kb.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", kb).CornerRadius = UDim.new(0,8)
+
+local gk = Instance.new("TextButton", kf)
+gk.Size = UDim2.new(0.42,0,0,36)
+gk.Position = UDim2.new(0.05,0,0,110)
+gk.Text = "GET KEY"
+gk.BackgroundColor3 = Color3.fromRGB(35,35,35)
+Instance.new("UICorner", gk).CornerRadius = UDim.new(0,8)
+
+local ck = Instance.new("TextButton", kf)
+ck.Size = UDim2.new(0.42,0,0,36)
+ck.Position = UDim2.new(0.53,0,0,110)
+ck.Text = "CHECK KEY"
+ck.BackgroundColor3 = Color3.fromRGB(35,35,35)
+Instance.new("UICorner", ck).CornerRadius = UDim.new(0,8)
+
+local st = Instance.new("TextLabel", kf)
+st.Size = UDim2.new(1,0,0,30)
+st.Position = UDim2.new(0,0,0,155)
+st.BackgroundTransparency = 1
+
+gk.MouseButton1Click:Connect(function()
+    setclipboard(KEY_LINK)
+    st.Text = "Link copied"
+    st.TextColor3 = Color3.fromRGB(0,255,150)
+end)
+
+ck.MouseButton1Click:Connect(function()
+    if kb.Text == VALID_KEY then
+        st.Text = "Access Granted"
+        st.TextColor3 = Color3.fromRGB(0,255,150)
+        task.wait(0.5)
+        keyGui:Destroy()
+        getgenv().ACCESS = true
+    else
+        st.Text = "Invalid Key"
+        st.TextColor3 = Color3.fromRGB(255,80,80)
+    end
+end)
+
+repeat task.wait() until getgenv().ACCESS
+
+--==================================================
+-- 🧠 ADMIN GUI
+--==================================================
+local char = plr.Character or plr.CharacterAdded:Wait()
+local hum = char:WaitForChild("Humanoid")
+local hrp = char:WaitForChild("HumanoidRootPart")
+hum.UseJumpPower = true
+
+plr.CharacterAdded:Connect(function(c)
+    char = c
+    hum = c:WaitForChild("Humanoid")
+    hrp = c:WaitForChild("HumanoidRootPart")
+    hum.UseJumpPower = true
+end)
+
+local gui = Instance.new("ScreenGui", plr.PlayerGui)
+gui.ResetOnSpawn = false
+
+-- Floating button
+local circle = Instance.new("TextButton", gui)
+circle.Size = UDim2.new(0,55,0,55)
+circle.Position = UDim2.new(0,20,0.5,-30)
+circle.Text = "⚙"
+circle.TextSize = 26
+circle.BackgroundColor3 = Color3.fromRGB(25,25,25)
+circle.TextColor3 = Color3.fromRGB(0,255,150)
+circle.Active, circle.Draggable = true, true
+Instance.new("UICorner", circle).CornerRadius = UDim.new(1,0)
+
+-- Main panel
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0,340,0,260)
+main.Position = UDim2.new(0.5,-170,0.5,-130)
+main.BackgroundColor3 = Color3.fromRGB(18,18,18)
+main.Visible = false
+main.Active, main.Draggable = true, true
+Instance.new("UICorner", main).CornerRadius = UDim.new(0,14)
+
+circle.MouseButton1Click:Connect(function()
+    main.Visible = not main.Visible
+end)
+
+local function btn(txt,y)
+    local b = Instance.new("TextButton", main)
+    b.Size = UDim2.new(0.9,0,0,32)
+    b.Position = UDim2.new(0.05,0,0,y)
+    b.Text = txt
+    b.BackgroundColor3 = Color3.fromRGB(30,30,30)
+    b.TextColor3 = Color3.new(1,1,1)
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0,8)
+    return b
+end
+
+--==================================================
+-- SMALL POPUP
+--==================================================
+local function runPopup(title, apply, closeFn)
+    local f = Instance.new("Frame", gui)
+    f.Size = UDim2.new(0,200,0,110)
+    f.Position = UDim2.new(0.5,-100,0.5,-55)
+    f.BackgroundColor3 = Color3.fromRGB(20,20,20)
+    f.Active, f.Draggable = true, true
+    Instance.new("UICorner", f).CornerRadius = UDim.new(0,12)
+
+    local t = Instance.new("TextLabel", f)
+    t.Size = UDim2.new(1,0,0,30)
+    t.Text = title
+    t.TextColor3 = Color3.fromRGB(0,255,150)
+    t.BackgroundTransparency = 1
+
+    local box = Instance.new("TextBox", f)
+    box.Size = UDim2.new(0.8,0,0,28)
+    box.Position = UDim2.new(0.1,0,0,45)
+    box.PlaceholderText = "Number"
+    box.BackgroundColor3 = Color3.fromRGB(35,35,35)
+    box.TextColor3 = Color3.new(1,1,1)
+    Instance.new("UICorner", box).CornerRadius = UDim.new(0,6)
+
+    local close = Instance.new("TextButton", f)
+    close.Size = UDim2.new(0,24,0,24)
+    close.Position = UDim2.new(1,-28,0,4)
+    close.Text = "✕"
+    close.TextColor3 = Color3.fromRGB(255,80,80)
+    close.BackgroundTransparency = 1
+
+    box:GetPropertyChangedSignal("Text"):Connect(function()
+        local n = tonumber(box.Text)
+        if n then apply(n) end
+    end)
+
+    close.MouseButton1Click:Connect(function()
+        closeFn()
+        f:Destroy()
+    end)
+end
+
+-- SPEED
+btn("Speed",40).MouseButton1Click:Connect(function()
+    runPopup("Speed Power", function(v)
+        hum.WalkSpeed = v
+    end, function()
+        hum.WalkSpeed = 16
+    end)
+end)
+
+-- JUMP
+btn("Jump",80).MouseButton1Click:Connect(function()
+    runPopup("Jump Power", function(v)
+        hum.JumpPower = v
+    end, function()
+        hum.JumpPower = 50
+    end)
+end)
+
+-- FLY (WORKING)
+btn("Fly",120).MouseButton1Click:Connect(function()
+    local speed = 0
+    local flying = true
+
+    local bv = Instance.new("BodyVelocity", hrp)
+    bv.MaxForce = Vector3.new(9e9,9e9,9e9)
+
+    local bg = Instance.new("BodyGyro", hrp)
+    bg.MaxTorque = Vector3.new(9e9,9e9,9e9)
+    bg.P = 9e4
+
+    local conn
+    conn = RS.RenderStepped:Connect(function()
+        if not flying then return end
+        local cam = workspace.CurrentCamera
+        bg.CFrame = cam.CFrame
+        bv.Velocity = cam.CFrame:VectorToWorldSpace(hum.MoveDirection) * speed
+    end)
+
+    runPopup("Fly Power", function(v)
+        speed = v
+    end, function()
+        flying = false
+        if conn then conn:Disconnect() end
+        bv:Destroy()
+        bg:Destroy()
+    end)
+end)
+
+-- NOCLIP
+local noclip = false
+btn("Noclip",160).MouseButton1Click:Connect(function()
+    noclip = not noclip
+end)
+
+RS.Stepped:Connect(function()
+    if noclip and char then
+        for _,v in pairs(char:GetDescendants()) do
+            if v:IsA("BasePart") then
+                v.CanCollide = false
+            end
+        end
+    end
+end)
+
+-- FPS BOOST
+btn("FPS Boost",200).MouseButton1Click:Connect(function()
+    Lighting.GlobalShadows = false
+    Lighting.FogEnd = 9e9
+end)
